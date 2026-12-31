@@ -7,10 +7,10 @@ Windows, Proxmox, Debian or Docker.
 
 WHY I BUILT IT
 --------------
-I run a Minecraft server for my family. The base problem is that we don't play
-it that often. So we go to play, something needs an update, the update breaks
-it, then nobody can connect - and I spend more time fixing it than anyone
-spends playing.
+I run a small Minecraft server for my family. It helps me manage multiple servers at once.
+The base problem is that we don't play it that often. So we go to play, something needs 
+an update, the update breaks it, then nobody can connect - and I spend more time fixing 
+it than anyone spends playing.
 
 Mods, Fabric and Minecraft all update at their own pace, and there was no good
 way to tell what to update, what to leave alone, and what would break it. Then
@@ -29,8 +29,8 @@ So that's what this is for:
 - When something does break, the Health Check and Error Analyzer tell you
   what's wrong in plain language.
 
-It started as something for our house, so it's built for people who want to
-play and not babysit a server.
+It started as something for our house, so it's built for regular people who 
+want to play and not babysit a server.
 
 
 QUICK START
