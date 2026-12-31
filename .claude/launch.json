@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "kellex-manager",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-c", "from browser_gui import app; app.run(host='127.0.0.1', port=8791, debug=False, use_reloader=False)"],
+      "port": 8791
+    }
+  ]
+}

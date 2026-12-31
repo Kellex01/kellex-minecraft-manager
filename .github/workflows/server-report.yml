@@ -1,0 +1,36 @@
+# Shows the weekly check's report as one issue. The check itself runs on your PC as
+# a scheduled task (tools/weekly_check.ps1), because it needs the server's files; this
+# only publishes what it sends. The schedule notices when reports stop arriving.
+name: server-report
+
+on:
+  workflow_dispatch:
+    inputs:
+      headline:
+        description: One line
+        required: true
+      report:
+        description: The report, in markdown
+        required: true
+  schedule:
+    - cron: "17 14 * * *"
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency: server-report
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 tools/report_issue.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          HEADLINE: ${{ inputs.headline }}
+          REPORT: ${{ inputs.report }}

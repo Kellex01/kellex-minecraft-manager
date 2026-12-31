@@ -1,0 +1,7 @@
+{
+  "name": "kellex-realserver",
+  "private": true,
+  "type": "module",
+  "scripts": { "postinstall": "node fix-exports.js" },
+  "dependencies": { "@jsprismarine/client": "0.30.0" }
+}

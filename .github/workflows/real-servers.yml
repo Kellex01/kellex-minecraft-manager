@@ -1,0 +1,60 @@
+# Real servers of every type, run through the manager, joined by a
+# scripted player. Downloads the servers, which accepts Minecraft's EULA.
+name: real servers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: real-servers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  play:
+    name: ${{ matrix.kind }} ${{ matrix.mc }} ${{ matrix.with }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        kind: [bedrock, fabric, paper, purpur, neoforge, forge, quilt, vanilla]
+        mc: ["26.1"]
+        with: [""]
+        include:
+          # Older Minecraft that modpacks and plugins still use, with the Java each needs.
+          - { os: ubuntu-latest, kind: fabric, mc: "1.21.11", java: "21", with: "" }
+          - { os: ubuntu-latest, kind: fabric, mc: "1.20.1", java: "17", with: "" }
+          - { os: ubuntu-latest, kind: paper, mc: "1.21.11", java: "21", with: "" }
+          - { os: ubuntu-latest, kind: neoforge, mc: "1.21.1", java: "21", with: "" }
+          - { os: ubuntu-latest, kind: forge, mc: "1.20.1", java: "17", with: "" }
+          - { os: windows-latest, kind: forge, mc: "1.20.1", java: "17", with: "" }
+          # A Bedrock player on a Java server. Fabric and NeoForge need Geyser's own version.
+          - { os: ubuntu-latest, kind: paper, mc: "26.1", with: geyser }
+          - { os: ubuntu-latest, kind: paper, mc: "1.21.11", with: geyser }
+          - { os: ubuntu-latest, kind: purpur, mc: "26.1", with: geyser }
+          - { os: ubuntu-latest, kind: fabric, mc: newest, with: geyser }
+          - { os: ubuntu-latest, kind: neoforge, mc: newest, with: geyser }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - if: matrix.kind != 'bedrock'
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java || '25' }}
+      - run: python -m pip install -r requirements.txt
+      - run: npm ci --no-audit --no-fund
+        working-directory: tools/${{ (matrix.kind == 'bedrock' || matrix.with) && 'realserver' || 'rehearse' }}
+      - run: python tools/realserver/real_server_test.py ${{ matrix.kind }} ${{ matrix.mc }} ${{ matrix.with }}

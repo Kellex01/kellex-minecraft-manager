@@ -1,0 +1,46 @@
+# Weekly: package updates arrive as pull requests, and the tests run on each one.
+# Nothing merges by itself. Releases wait a week, so a bad one is usually pulled first.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    groups:
+      python:
+        patterns: ["*"]
+  - package-ecosystem: npm
+    directory: /tools/rehearse
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    commit-message:
+      # Only the weekly check on the PC uses these; a green tick here says nothing.
+      prefix: "rehearse (not covered by CI)"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: sunday
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

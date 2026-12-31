@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 64">
+  <rect width="96" height="64" fill="#0a0d14"/>
+  <!-- F stem -->
+  <rect x="2"  y="7"  width="11" height="50" fill="#3282ff"/>
+  <!-- F top bar -->
+  <rect x="2"  y="7"  width="32" height="10" fill="#3282ff"/>
+  <!-- F mid bar -->
+  <rect x="2"  y="28" width="25" height="9"  fill="#3282ff"/>
+  <!-- o ring -->
+  <ellipse cx="45" cy="44" rx="8.5" ry="10" fill="#3282ff"/>
+  <ellipse cx="45" cy="44" rx="4.5" ry="6"  fill="#0a0d14"/>
+  <!-- S top -->
+  <rect x="56" y="7"  width="17" height="5"  fill="#3282ff"/>
+  <!-- S top-left arm -->
+  <rect x="56" y="7"  width="5"  height="28" fill="#3282ff"/>
+  <!-- S mid -->
+  <rect x="56" y="31" width="17" height="5"  fill="#3282ff"/>
+  <!-- S bot-right arm -->
+  <rect x="68" y="31" width="5"  height="26" fill="#3282ff"/>
+  <!-- S bottom -->
+  <rect x="56" y="52" width="17" height="5"  fill="#3282ff"/>
+</svg>

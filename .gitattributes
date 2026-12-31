@@ -1,0 +1,10 @@
+# Store and check out every file byte-for-byte.
+#
+# This is load-bearing, not a style preference. core.py is a frozen artifact
+# verified by SHA-256 (see CLAUDE.md and tools/check_invariants.py). Git's
+# core.autocrlf is set to true system-wide on this machine, which would
+# rewrite its LF line endings to CRLF on checkout and break the hash.
+#
+# Disabling text conversion repo-wide keeps every checkout identical to what
+# was committed, on any machine.
+* -text

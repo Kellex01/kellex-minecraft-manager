@@ -1,0 +1,978 @@
+{
+  "Chunky": {
+    "slug": "chunky",
+    "commands": [
+      {
+        "name": "Chunky Start",
+        "template": "chunky start",
+        "fields": []
+      },
+      {
+        "name": "Chunky Pause",
+        "template": "chunky pause",
+        "fields": []
+      },
+      {
+        "name": "Chunky Continue",
+        "template": "chunky continue",
+        "fields": []
+      },
+      {
+        "name": "Chunky Cancel",
+        "template": "chunky cancel",
+        "fields": []
+      },
+      {
+        "name": "Chunky Radius",
+        "template": "chunky radius {radius}",
+        "fields": [
+          "radius"
+        ]
+      },
+      {
+        "name": "Chunky Center",
+        "template": "chunky center {x} {z}",
+        "fields": [
+          "x",
+          "z"
+        ]
+      },
+      {
+        "name": "Chunky World",
+        "template": "chunky world {world}",
+        "fields": [
+          "world"
+        ],
+        "field_options": {
+          "world": [
+            "minecraft:overworld",
+            "minecraft:the_nether",
+            "minecraft:the_end"
+          ]
+        }
+      }
+    ],
+    "aliases": [
+      "chunky-pregenerator"
+    ]
+  },
+  "VeinMiner": {
+    "slug": "veinminer",
+    "commands": [
+      {
+        "name": "VeinMiner Enable",
+        "template": "veinminer enable",
+        "fields": []
+      },
+      {
+        "name": "VeinMiner Disable",
+        "template": "veinminer disable",
+        "fields": []
+      },
+      {
+        "name": "VeinMiner Reload",
+        "template": "veinminer reload",
+        "fields": []
+      }
+    ]
+  },
+  "Waystones": {
+    "slug": "sswaystones",
+    "commands": [
+      {
+        "name": "List Waystones",
+        "template": "waystones list",
+        "fields": []
+      },
+      {
+        "name": "Forget Waystone",
+        "template": "waystones forget {player} {waystone}",
+        "fields": [
+          "player",
+          "waystone"
+        ]
+      }
+    ],
+    "aliases": [
+      "waystones",
+      "fabric-waystones",
+      "ss-waystones"
+    ]
+  },
+  "Easy Homes": {
+    "slug": "easyhomes",
+    "commands": [
+      {
+        "name": "Set Home",
+        "template": "home set {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Teleport Home",
+        "template": "home tp {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Delete Home",
+        "template": "home del {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "List Homes",
+        "template": "home list",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "easy-homes",
+      "homes"
+    ]
+  },
+  "FTB Essentials": {
+    "slug": "ftb-essentials",
+    "commands": [
+      {
+        "name": "Set Home",
+        "template": "home set {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Teleport Home",
+        "template": "home {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Warp",
+        "template": "warp {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Set Warp",
+        "template": "warp set {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Spawn",
+        "template": "spawn",
+        "fields": []
+      },
+      {
+        "name": "Back",
+        "template": "back",
+        "fields": []
+      },
+      {
+        "name": "TPA Request",
+        "template": "tpa {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "TPA Accept",
+        "template": "tpaccept",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "ftbessentials"
+    ]
+  },
+  "Universal Graves": {
+    "slug": "universal-graves",
+    "commands": [
+      {
+        "name": "List Graves",
+        "template": "graves player {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Restore Grave",
+        "template": "graves restore {player}",
+        "fields": [
+          "player"
+        ]
+      }
+    ],
+    "aliases": [
+      "graves"
+    ]
+  },
+  "Individual Keep Inventory": {
+    "slug": "individual-keep-inventory",
+    "commands": [
+      {
+        "name": "Set Player",
+        "template": "ikeepinv set {player} {value}",
+        "fields": [
+          "player",
+          "value"
+        ],
+        "field_options": {
+          "value": [
+            "true",
+            "false"
+          ]
+        }
+      },
+      {
+        "name": "Set Default",
+        "template": "ikeepinv default {value}",
+        "fields": [
+          "value"
+        ],
+        "field_options": {
+          "value": [
+            "true",
+            "false"
+          ]
+        }
+      }
+    ],
+    "aliases": [
+      "ikeepinv"
+    ]
+  },
+  "LuckPerms": {
+    "slug": "luckperms",
+    "commands": [
+      {
+        "name": "User Info",
+        "template": "lp user {player} info",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Add to Group",
+        "template": "lp user {player} parent add {group}",
+        "fields": [
+          "player",
+          "group"
+        ]
+      },
+      {
+        "name": "Remove from Group",
+        "template": "lp user {player} parent remove {group}",
+        "fields": [
+          "player",
+          "group"
+        ]
+      },
+      {
+        "name": "Set Primary Group",
+        "template": "lp user {player} parent set {group}",
+        "fields": [
+          "player",
+          "group"
+        ]
+      },
+      {
+        "name": "Add Permission",
+        "template": "lp user {player} permission set {permission} true",
+        "fields": [
+          "player",
+          "permission"
+        ]
+      },
+      {
+        "name": "List Groups",
+        "template": "lp listgroups",
+        "fields": []
+      },
+      {
+        "name": "Reload Config",
+        "template": "lp reloadconfig",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "luckperms-fabric"
+    ]
+  },
+  "FTB Ranks": {
+    "slug": "ftb-ranks",
+    "commands": [
+      {
+        "name": "Reload",
+        "template": "ftbranks reload",
+        "fields": []
+      },
+      {
+        "name": "Add Player",
+        "template": "ftbranks add {player} {rank}",
+        "fields": [
+          "player",
+          "rank"
+        ]
+      },
+      {
+        "name": "Remove Player",
+        "template": "ftbranks remove {player} {rank}",
+        "fields": [
+          "player",
+          "rank"
+        ]
+      },
+      {
+        "name": "List Ranks",
+        "template": "ftbranks list",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "ftbranks"
+    ]
+  },
+  "FTB Teams": {
+    "slug": "ftb-teams",
+    "commands": [
+      {
+        "name": "Create Team",
+        "template": "ftbteams party create {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Invite to Team",
+        "template": "ftbteams party invite {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Kick from Team",
+        "template": "ftbteams party kick {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Leave Team",
+        "template": "ftbteams party leave",
+        "fields": []
+      },
+      {
+        "name": "List Teams",
+        "template": "ftbteams list",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "ftbteams"
+    ]
+  },
+  "Argonauts": {
+    "slug": "argonauts",
+    "commands": [
+      {
+        "name": "Create Guild",
+        "template": "argonauts guild create {name}",
+        "fields": [
+          "name"
+        ]
+      },
+      {
+        "name": "Invite Player",
+        "template": "argonauts guild invite {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Kick Player",
+        "template": "argonauts guild kick {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Disband Guild",
+        "template": "argonauts guild disband",
+        "fields": []
+      }
+    ]
+  },
+  "FTB Quests": {
+    "slug": "ftbquests",
+    "commands": [
+      {
+        "name": "Open Editor",
+        "template": "ftbquests editing_mode {player} true",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Close Editor",
+        "template": "ftbquests editing_mode {player} false",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Reload Quests",
+        "template": "ftbquests reload",
+        "fields": []
+      },
+      {
+        "name": "Change Team",
+        "template": "ftbquests change_team {player} {team}",
+        "fields": [
+          "player",
+          "team"
+        ]
+      }
+    ],
+    "aliases": [
+      "ftb-quests"
+    ]
+  },
+  "Ledger": {
+    "slug": "ledger",
+    "commands": [
+      {
+        "name": "Inspector Mode",
+        "template": "ledger inspect",
+        "fields": []
+      },
+      {
+        "name": "Search by Player",
+        "template": "ledger search source {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Rollback",
+        "template": "ledger rollback {timespan}",
+        "fields": [
+          "timespan"
+        ]
+      },
+      {
+        "name": "Restore",
+        "template": "ledger restore {timespan}",
+        "fields": [
+          "timespan"
+        ]
+      },
+      {
+        "name": "Purge Old Logs",
+        "template": "ledger purge",
+        "fields": []
+      },
+      {
+        "name": "Reload",
+        "template": "ledger reload",
+        "fields": []
+      }
+    ]
+  },
+  "ServerCore": {
+    "slug": "servercore",
+    "commands": [
+      {
+        "name": "Reload Config",
+        "template": "servercore config reload",
+        "fields": []
+      },
+      {
+        "name": "TPS",
+        "template": "tps",
+        "fields": []
+      },
+      {
+        "name": "MSPT",
+        "template": "mspt",
+        "fields": []
+      }
+    ]
+  },
+  "Carpet": {
+    "slug": "carpet",
+    "commands": [
+      {
+        "name": "List Rules",
+        "template": "carpet list",
+        "fields": []
+      },
+      {
+        "name": "Set Rule",
+        "template": "carpet {rule} {value}",
+        "fields": [
+          "rule",
+          "value"
+        ]
+      },
+      {
+        "name": "Reset Rule",
+        "template": "carpet {rule} default",
+        "fields": [
+          "rule"
+        ]
+      },
+      {
+        "name": "TPS",
+        "template": "tick rate {rate}",
+        "fields": [
+          "rate"
+        ]
+      },
+      {
+        "name": "Profile",
+        "template": "profile",
+        "fields": []
+      }
+    ]
+  },
+  "Spark": {
+    "slug": "spark",
+    "commands": [
+      {
+        "name": "Profiler Start",
+        "template": "spark profiler start",
+        "fields": []
+      },
+      {
+        "name": "Profiler Stop",
+        "template": "spark profiler stop",
+        "fields": []
+      },
+      {
+        "name": "Health Report",
+        "template": "spark health",
+        "fields": []
+      },
+      {
+        "name": "TPS",
+        "template": "spark tps",
+        "fields": []
+      },
+      {
+        "name": "Heap Dump",
+        "template": "spark heapdump",
+        "fields": []
+      },
+      {
+        "name": "GC Monitor",
+        "template": "spark gc",
+        "fields": []
+      }
+    ]
+  },
+  "Simple Voice Chat": {
+    "slug": "simple-voice-chat",
+    "commands": [
+      {
+        "name": "Reload",
+        "template": "voicechat reload",
+        "fields": []
+      },
+      {
+        "name": "Test Connection",
+        "template": "voicechat test {player}",
+        "fields": [
+          "player"
+        ]
+      }
+    ],
+    "aliases": [
+      "simplevoicechat"
+    ]
+  },
+  "Discord Integration": {
+    "slug": "dcintegration",
+    "commands": [
+      {
+        "name": "Restart Bot",
+        "template": "dc restart",
+        "fields": []
+      },
+      {
+        "name": "Link Account",
+        "template": "dc link {code}",
+        "fields": [
+          "code"
+        ]
+      }
+    ],
+    "aliases": [
+      "discord-integration",
+      "dc-integration"
+    ]
+  },
+  "Cobblemon": {
+    "slug": "cobblemon",
+    "commands": [
+      {
+        "name": "Give Pokémon",
+        "template": "pokegive {player} {pokemon}",
+        "fields": [
+          "player",
+          "pokemon"
+        ]
+      },
+      {
+        "name": "Heal Party",
+        "template": "pokeheal {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Spawn Pokémon",
+        "template": "pokespawn {pokemon}",
+        "fields": [
+          "pokemon"
+        ]
+      },
+      {
+        "name": "Clear Spawns",
+        "template": "pokeclear",
+        "fields": []
+      },
+      {
+        "name": "Reload",
+        "template": "cobblemonreload",
+        "fields": []
+      },
+      {
+        "name": "Open Battle",
+        "template": "battle {player1} {player2}",
+        "fields": [
+          "player1",
+          "player2"
+        ]
+      }
+    ]
+  },
+  "Create Mod": {
+    "slug": "create",
+    "commands": [
+      {
+        "name": "Toggle Debug Info",
+        "template": "create overlay",
+        "fields": []
+      },
+      {
+        "name": "Kill Ponder",
+        "template": "create killponder",
+        "fields": []
+      }
+    ]
+  },
+  "Apotheosis": {
+    "slug": "apotheosis",
+    "commands": [
+      {
+        "name": "Reload Loot",
+        "template": "apoth reload",
+        "fields": []
+      },
+      {
+        "name": "Give Affix Item",
+        "template": "apoth gen {player} {rarity}",
+        "fields": [
+          "player",
+          "rarity"
+        ],
+        "field_options": {
+          "rarity": [
+            "common",
+            "uncommon",
+            "rare",
+            "epic",
+            "mythic",
+            "ancient"
+          ]
+        }
+      }
+    ]
+  },
+  "Iron's Spells": {
+    "slug": "irons-spells-n-spellbooks",
+    "commands": [
+      {
+        "name": "Learn Spell",
+        "template": "isns learn {player} {spell}",
+        "fields": [
+          "player",
+          "spell"
+        ]
+      },
+      {
+        "name": "Forget All Spells",
+        "template": "isns forget {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Set Mana",
+        "template": "isns mana set {player} {amount}",
+        "fields": [
+          "player",
+          "amount"
+        ]
+      }
+    ],
+    "aliases": [
+      "irons-spells",
+      "iron-spells-n-spellbooks"
+    ]
+  },
+  "WorldEdit": {
+    "slug": "worldedit",
+    "commands": [
+      {
+        "name": "Wand",
+        "template": "/wand",
+        "fields": []
+      },
+      {
+        "name": "Set Block",
+        "template": "/set {block}",
+        "fields": [
+          "block"
+        ]
+      },
+      {
+        "name": "Replace Block",
+        "template": "/replace {from} {to}",
+        "fields": [
+          "from",
+          "to"
+        ]
+      },
+      {
+        "name": "Copy",
+        "template": "/copy",
+        "fields": []
+      },
+      {
+        "name": "Paste",
+        "template": "/paste",
+        "fields": []
+      },
+      {
+        "name": "Undo",
+        "template": "/undo",
+        "fields": []
+      },
+      {
+        "name": "Redo",
+        "template": "/redo",
+        "fields": []
+      }
+    ]
+  },
+  "Litematica": {
+    "slug": "litematica",
+    "commands": [
+      {
+        "name": "Load Schematic",
+        "template": "litematica load {file}",
+        "fields": [
+          "file"
+        ]
+      },
+      {
+        "name": "Reset",
+        "template": "litematica reset",
+        "fields": []
+      }
+    ]
+  },
+  "Numismatic Overhaul": {
+    "slug": "numismatic-overhaul",
+    "commands": [
+      {
+        "name": "Give Money",
+        "template": "money give {player} {amount}",
+        "fields": [
+          "player",
+          "amount"
+        ]
+      },
+      {
+        "name": "Set Balance",
+        "template": "money set {player} {amount}",
+        "fields": [
+          "player",
+          "amount"
+        ]
+      },
+      {
+        "name": "Check Balance",
+        "template": "money {player}",
+        "fields": [
+          "player"
+        ]
+      }
+    ],
+    "aliases": [
+      "numismatic"
+    ]
+  },
+  "Trade Cycling": {
+    "slug": "tradecycling",
+    "commands": [
+      {
+        "name": "Reload Trades",
+        "template": "tradecycling reload",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "trade-cycling"
+    ]
+  },
+  "Open Parties": {
+    "slug": "openpartiesandclaims",
+    "commands": [
+      {
+        "name": "Create Party",
+        "template": "opac party create",
+        "fields": []
+      },
+      {
+        "name": "Invite Player",
+        "template": "opac party invite {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Claim Chunk",
+        "template": "opac claim",
+        "fields": []
+      },
+      {
+        "name": "Unclaim Chunk",
+        "template": "opac unclaim",
+        "fields": []
+      },
+      {
+        "name": "List Claims",
+        "template": "opac claims list",
+        "fields": []
+      }
+    ],
+    "aliases": [
+      "open-parties-and-claims"
+    ]
+  },
+  "Pehkui": {
+    "slug": "pehkui",
+    "commands": [
+      {
+        "name": "Set Scale",
+        "template": "scale set {type} {value} {player}",
+        "fields": [
+          "type",
+          "value",
+          "player"
+        ],
+        "field_options": {
+          "type": [
+            "base",
+            "width",
+            "height",
+            "reach",
+            "motion",
+            "jump_height"
+          ]
+        }
+      },
+      {
+        "name": "Reset Scale",
+        "template": "scale reset {player}",
+        "fields": [
+          "player"
+        ]
+      }
+    ]
+  },
+  "Trinkets": {
+    "slug": "trinkets",
+    "commands": [
+      {
+        "name": "Drop Trinkets",
+        "template": "trinkets drop {player}",
+        "fields": [
+          "player"
+        ]
+      },
+      {
+        "name": "Clear Trinkets",
+        "template": "trinkets clear {player}",
+        "fields": [
+          "player"
+        ]
+      }
+    ]
+  },
+  "Bluemap": {
+    "slug": "bluemap",
+    "commands": [
+      {
+        "name": "Reload",
+        "template": "bluemap reload",
+        "fields": []
+      },
+      {
+        "name": "Render World",
+        "template": "bluemap world render",
+        "fields": []
+      },
+      {
+        "name": "Pause Render",
+        "template": "bluemap world pause",
+        "fields": []
+      },
+      {
+        "name": "Resume Render",
+        "template": "bluemap world resume",
+        "fields": []
+      }
+    ]
+  },
+  "Dynmap": {
+    "slug": "dynmap",
+    "commands": [
+      {
+        "name": "Reload",
+        "template": "dynmap reload",
+        "fields": []
+      },
+      {
+        "name": "Full Render",
+        "template": "dynmap fullrender",
+        "fields": []
+      },
+      {
+        "name": "Pause Render",
+        "template": "dynmap pause all",
+        "fields": []
+      }
+    ]
+  }
+}

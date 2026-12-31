@@ -1,0 +1,14 @@
+#!/bin/bash
+# Stands in for Proxmox's commands, using a real LXC container from Incus.
+# Linked as pct, pveam, pvesm and pvesh by deploy.yml, to run deploy/proxmox.sh.
+set -euo pipefail
+case "$(basename "$0") $1" in
+  "pvesh get") echo 100 ;;
+  "pvesm status") printf 'Name Type Status Total Used Available %%\nlocal dir active 1 1 1 1%%\n' ;;
+  "pveam available") echo "system          debian-13-standard_13.1-2_amd64.tar.zst" ;;
+  "pveam "*) ;;
+  "pct create") echo "pct $*"; incus init images:debian/13 "ct$2" -c security.nesting=true ;;
+  "pct start") incus start "ct$2" ;;
+  "pct exec") id=$2; shift 3; exec incus exec "ct$id" -- "$@" ;;
+  *) echo "not faked: $0 $*" >&2; exit 1 ;;
+esac

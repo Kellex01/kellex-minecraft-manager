@@ -1,0 +1,77 @@
+# Deploy the manager for real, make a Bedrock server in it, join it, restart it.
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  docker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: npm ci --no-audit --no-fund
+        working-directory: tools/realserver
+      - run: docker compose -f deploy/compose.yml up -d --build --wait
+      - run: |
+          python3 tools/deploytest/deploy_test.py first http://127.0.0.1:8765 "$(docker compose -f deploy/compose.yml logs | grep -oP 'Setup code: \K\S+')"
+      - name: Stopping saves the world, and starting brings it back
+        run: |
+          docker compose -f deploy/compose.yml down
+          docker compose -f deploy/compose.yml up -d --wait
+          python3 tools/deploytest/deploy_test.py again http://127.0.0.1:8765
+      - name: The image with Java finds its Java
+        run: |
+          docker build -q -f deploy/Dockerfile --build-arg JAVA=1 -t with-java .
+          docker run --rm with-java python -c "import core; found = core.detect_java_installs(); print(found); assert found"
+      - if: failure()
+        run: docker compose -f deploy/compose.yml logs | tail -60
+
+  lxc:
+    name: new LXC in one command
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "26"
+      - run: npm ci --no-audit --no-fund
+        working-directory: tools/realserver
+      - name: Incus, for real LXC containers
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -yq --no-install-recommends incus dnsmasq-base
+          sudo incus admin init --minimal
+          # Docker's firewall rules on this machine would cut the container off.
+          sudo iptables -I DOCKER-USER -j ACCEPT || true
+          for x in pct pveam pvesm pvesh; do sudo ln -s "$PWD/tools/deploytest/fake-proxmox" /usr/local/bin/$x; done
+      - run: sudo JAVA=1 bash deploy/proxmox.sh | tee out.txt
+      - run: |
+          python3 tools/deploytest/deploy_test.py first "$(grep -oP 'Ready: \K\S+' out.txt)" "$(grep -oP 'Setup code: \K\S+' out.txt)"
+      - name: Running the installer again updates it and keeps everything
+        run: |
+          sudo incus exec ct100 -- bash /root/kellex/deploy/install.sh | tee again.txt
+          ! grep "Setup code" again.txt
+          python3 tools/deploytest/deploy_test.py again "$(grep -oP 'Ready: \K\S+' again.txt)"
+      - name: Restarting the container brings it back
+        run: |
+          sudo incus restart ct100 --timeout 150
+          url=$(grep -oP 'Ready: \K\S+' again.txt)
+          curl -sf --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null "$url/login"
+          python3 tools/deploytest/deploy_test.py again "$url"
+      - if: failure()
+        run: sudo incus exec ct100 -- journalctl -u kellex -n 60 --no-pager

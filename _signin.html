@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ {'login': 'Sign in', 'account': 'My account', 'accounts': 'Sign-in settings', 'view': 'Servers'}[page] }} · {{ site_name }}</title>
+<script>
+// The manager's button chooses the colours; _app.html has the same lines.
+const systemLight = matchMedia('(prefers-color-scheme: light)');
+function applyTheme() {
+  document.documentElement.dataset.theme = localStorage.getItem('theme') || (systemLight.matches ? 'light' : 'dark');
+}
+applyTheme();
+systemLight.addEventListener('change', applyTheme);
+addEventListener('storage', applyTheme);
+// Settings > Sign-in shows these pages in a frame.
+if (self !== top) {
+  {% if page == 'login' %}top.location = '/login';{% endif %}
+  document.documentElement.classList.add('framed');
+}
+</script>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAqElEQVR42mNgGAVQICfC858YTCv9g8cBNZudsGJcBqBbQKr+oesAUi0eOg7ImG+BFeNKVMSqJzobDrgDupMssWJ0A4lVR3JBNGgcMKfIA4zRDaa6xYPWATCc7aUFxjSzeNA7AFeUDF8H4ApyYhMpxYlwwB1AbFDjSqwUF0QD7gBc2Q9XZUS1xDnoHICe2Ag1SIh1+NBzAHriItQoJVRkD34HjNye0YgFAARw+mZt56P3AAAAAElFTkSuQmCC">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--field:#52627d;--link:#7db1ff;--on:#04101f;--bg:#0a0d14;--surface:#111827;--surface2:#1a2233;--border:#243044;--blue:#5b9dff;--green:#22c55e;--red:#f87171;--yellow:#eab308;--text:#f1f5f9;--muted:#94a3b8}
+:root[data-theme="light"]{color-scheme:light;--field:#7a8798;--link:#1d4ed8;--on:#fff;--bg:#f3f5f9;--surface:#fff;--surface2:#edf1f6;--border:#c5cfdb;--blue:#1d4ed8;--green:#166534;--red:#b91c1c;--yellow:#854d0e;--text:#0f172a;--muted:#475569}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 'Space Grotesk',system-ui,sans-serif}
+main{max-width:{{ {'login': '400px', 'view': '1040px'}.get(page, '720px') }};margin:0 auto;padding:32px 16px}
+h1{overflow-wrap:anywhere;font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}
+a{color:var(--link)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;margin:16px 0}
+label{display:block;font-size:14px;margin:12px 0 4px}
+input,select{width:100%;font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--field);border-radius:6px;padding:10px}
+button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border:1px solid transparent;border-radius:6px;background:var(--blue);color:var(--on);cursor:pointer;margin:12px 8px 0 0}
+button.plain{background:transparent;border-color:var(--field);color:var(--text)}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.say{color:var(--red);margin:12px 0 0}.say:empty{margin:0}.say.good{color:var(--green)}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0;border-top:1px solid var(--border)}
+.row b{flex:1;min-width:120px;overflow-wrap:anywhere}.row select{width:auto}.row button{margin:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--muted);margin-right:8px}.on .dot{background:var(--green)}
+code{background:var(--surface2);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+.tiles,.servers{display:grid;gap:16px;margin:16px 0}
+.tiles{grid-template-columns:repeat(3,1fr)}.servers{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+.tiles .card,.servers .card{margin:0}.tiles b{display:block;font-size:32px;line-height:1.2}
+.state{float:right;font-size:14px;font-weight:400}
+.who{list-style:none;margin:12px 0;padding:0}.who li{display:flex;justify-content:space-between;gap:12px}
+.who span:first-child,.week span:first-child{overflow-wrap:anywhere}
+.week{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;gap:10px 12px;align-items:center;margin:12px 0 0}
+.bar{height:12px;min-width:4px;background:var(--blue);border-radius:0 4px 4px 0}
+header{display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+header a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14px}
+header a:hover{color:var(--text)}header a[aria-current]{color:var(--link);box-shadow:inset 0 -2px var(--link)}
+header .home{gap:8px;color:var(--yellow);font-weight:700;text-transform:uppercase;letter-spacing:.04em;overflow-wrap:anywhere}
+header img{image-rendering:pixelated}header nav{display:flex;gap:0 16px;flex-wrap:wrap;flex:1}header button{margin:0;font-size:14px}
+details.card{padding:0}details.card>:not(summary){margin:0 16px 16px}
+summary{display:flex;align-items:center;gap:12px;padding:12px 16px;min-height:56px;cursor:pointer;list-style:none;border-radius:10px}
+summary::-webkit-details-marker{display:none}summary div{flex:1;min-width:0}summary h2,summary p{margin:0}summary span{color:var(--muted);font-size:14px;white-space:nowrap}
+summary::after{content:'';width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0 0}
+details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+@media(max-width:560px){header nav{order:1;flex-basis:100%;justify-content:space-between}header .home{flex:1}.row{gap:8px}.row b{flex-basis:50%}.row button,.row select{flex:1 0 auto;padding:8px;font-size:14px}.tiles{gap:8px}.tiles .card{padding:12px}.tiles b{font-size:20px}}
+[hidden]{display:none!important}
+.ico{display:none;white-space:pre}.framed .ico{display:inline}
+.framed main{margin:0;padding:12px 0}.framed h1{font-size:18px}
+.framed header.one,.framed header .home,.framed header .top,.framed header button{display:none}
+.framed header nav{justify-content:flex-start;gap:0}
+/* Like the rest of Settings: .subtabs, .stab, .card and .btn in _app.html */
+.framed header{background:var(--surface2);padding:0 4px}
+.framed header a{min-height:0;padding:7px 13px;font-size:13px;line-height:normal;border-bottom:2px solid transparent;margin-bottom:-1px}
+.framed header a[aria-current]{color:var(--yellow);border-color:var(--yellow);box-shadow:none}
+.framed body{font-size:14px}.framed form>:is(input,select){display:block}.framed h2{font-size:14px}.framed .muted,.framed summary span,.framed label{font-size:13px}
+.framed main{max-width:none}.framed main>.card{margin:12px 0}.framed form{max-width:640px}.framed form.card{max-width:none}.framed form.card>:is(input,label,p){max-width:608px}
+.framed :is(button,input,select){min-height:34px;padding:6px 12px;font-size:13px}.framed summary{min-height:48px;padding:10px 16px}
+@media(pointer:coarse){.framed header a,.framed :is(button,input,select){min-height:44px}.framed input,.framed select{font-size:16px}}
+</style>
+</head>
+<body>
+{% if page != 'login' and (me or not required) %}
+<header{% if not me or me.sso %} class="one"{% endif %}>
+  <a class="home" href="/"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAqElEQVR42mNgGAVQICfC858YTCv9g8cBNZudsGJcBqBbQKr+oesAUi0eOg7ImG+BFeNKVMSqJzobDrgDupMssWJ0A4lVR3JBNGgcMKfIA4zRDaa6xYPWATCc7aUFxjSzeNA7AFeUDF8H4ApyYhMpxYlwwB1AbFDjSqwUF0QD7gBc2Q9XZUS1xDnoHICe2Ag1SIh1+NBzAHriItQoJVRkD34HjNye0YgFAARw+mZt56P3AAAAAElFTkSuQmCC" alt="" width="32" height="32">{{ site_name }}</a>
+  <nav aria-label="Pages">
+    <a class="top" href="/"{% if page == 'view' %} aria-current="page"{% endif %}>Servers</a>
+    {% if me and not me.sso %}<a href="/account"{% if page == 'account' %} aria-current="page"{% endif %}><span class="ico" aria-hidden="true">&#128100; </span>My account</a>{% endif %}
+    {% if not me or me.role == 'admin' %}<a href="/accounts"{% if page == 'accounts' %} aria-current="page"{% endif %}><span class="ico" aria-hidden="true">&#128101; </span>Sign-in settings</a>{% endif %}
+  </nav>
+  {% if me %}<button type="button" class="plain" onclick="signOut()">Sign out</button>{% endif %}
+</header>
+{% endif %}
+<main>
+{% if page == 'login' %}
+<h1>{{ site_name }}</h1>
+<p class="muted">Sign in to continue.</p>
+<div class="card">
+  {% if sso %}<button type="button" style="width:100%;margin:0" onclick="location='/auth/sso'">Sign in with single sign-on</button>{% endif %}
+  {% if passkeys %}<button type="button" id="passkey" class="plain" style="width:100%;margin:{{ '12px' if sso else '0' }} 0 0">Sign in with a passkey</button>{% endif %}
+  <form id="login">
+    <label for="u">Username</label><input id="u" name="username" autocomplete="username" autocapitalize="none" required autofocus>
+    <label for="p">Password</label><input id="p" name="password" type="password" autocomplete="current-password" required>
+    <div id="code" hidden><label for="c">Code from your authenticator app</label><input id="c" name="code" inputmode="numeric" autocomplete="one-time-code"></div>
+    <button>Sign in</button>
+  </form>
+  <p class="say" role="status">{{ problem }}</p>
+</div>
+
+{% elif page == 'view' %}
+<h1>Servers</h1>
+<p class="muted">Signed in as {{ me.name }}. You can look, but not change anything.</p>
+<div id="dash"><p class="muted">Loading…</p></div>
+<p class="say" id="stale" role="status"></p>
+
+{% elif page == 'account' %}
+<h1>My account</h1>
+<p class="muted">Signed in as <b>{{ me.name }}</b>. {{ 'You can do everything here.' if me.role == 'admin' else 'You can look, but not change anything.' }}</p>
+{% if me.sso %}
+<div class="card">You signed in through single sign-on. Your password and other ways to sign in are kept there.</div>
+{% else %}
+<details class="card">
+<summary><div><h2>Change my password</h2><p class="muted">You stay signed in here. Other places are signed out.</p></div></summary>
+<form id="password">
+  <label for="p1">Current password</label><input id="p1" name="password" type="password" autocomplete="current-password" required>
+  <label for="p2">New password, 10 characters or more</label><input id="p2" name="new" type="password" autocomplete="new-password" minlength="10" required>
+  <button>Change password</button><p class="say" role="status"></p>
+</form>
+</details>
+<details class="card">
+<summary><div><h2>Authenticator app</h2><p class="muted" id="code-state"></p></div><span id="code-on"></span></summary>
+<form id="code">
+  <label for="p3">Current password</label><input id="p3" name="password" type="password" autocomplete="current-password" required>
+  <div id="code-new" hidden>
+    <p style="margin-top:12px">On your phone, <a id="code-link">tap here</a>. Or type this key into the app: <code id="code-secret"></code></p>
+    <label for="c2">Code the app shows</label><input id="c2" name="code" inputmode="numeric" autocomplete="one-time-code">
+  </div>
+  <button id="code-button"></button><p class="say" role="status"></p>
+</form>
+</details>
+<details class="card">
+<summary><div><h2>Passkeys</h2><p class="muted">Sign in with your face, finger or PIN instead of a password.</p></div><span id="passkeys-on"></span></summary>
+<form id="passkeys">
+  <p class="muted">A passkey works only at the address you make it on.</p>
+  <p id="passkey-why" hidden></p>
+  <div id="passkey-list"></div>
+  <div id="passkey-fields">
+  <label for="p4">Current password, to add or remove one</label><input id="p4" name="password" type="password" autocomplete="current-password" required>
+  <label for="kn">Name for the new passkey</label><input id="kn" name="name" maxlength="40" placeholder="My phone">
+  <button>Add a passkey</button>
+  </div><p class="say" role="status"></p>
+</form>
+</details>
+{% endif %}
+
+{% else %}
+<h1>Sign-in settings</h1>
+{% if not enabled %}<p class="muted">Once sign-in is on, you can add a passkey under My account.</p>
+{% else %}<p class="muted">Who can open this manager, and how. Your own password, authenticator app and passkeys are in <a href="/account">My account</a>.</p>{% endif %}
+{% if not enabled %}
+<form class="card" id="first">
+  <h2>Turn on sign-in</h2>
+  {% if required %}<p class="muted">Make your admin account to start. The installer showed the setup code. In Docker, it is in the container's log. It is also in this file on the manager's computer: <code>{{ setup_file }}</code></p>
+  <label for="fs">Setup code</label><input id="fs" name="setup" autocomplete="off" autocapitalize="none" required>
+  {% else %}<p class="muted">Right now, anyone who can reach this page can use the manager. Make your admin account, and everyone will need to sign in.</p>{% endif %}
+  <label for="fu">Username</label><input id="fu" name="username" autocomplete="username" autocapitalize="none" required>
+  <label for="fp">Password, 10 characters or more</label><input id="fp" name="password" type="password" autocomplete="new-password" minlength="10" required>
+  <button>Turn on sign-in</button><p class="say" role="status"></p>
+  <p class="muted" style="margin:12px 0 0">If you forget it, run <code>python auth.py reset</code> on the computer the manager runs on.</p>
+</form>
+{% else %}
+<div class="card">
+  <h2>People</h2>
+  <p class="muted">An admin can do everything. A viewer sees which servers are running and who is playing, and can change nothing.</p>
+  <div id="users"></div><p class="say" id="users-say" role="status"></p>
+</div>
+<details class="card">
+<summary><div><h2>Add an account</h2><p class="muted">For someone who helps, or only wants to see who is playing.</p></div></summary>
+<form id="add">
+  <label for="au">Username</label><input id="au" name="username" autocomplete="off" autocapitalize="none" required>
+  <label for="ap">Password, 10 characters or more</label><input id="ap" name="password" type="password" autocomplete="new-password" minlength="10" required>
+  <label for="ar">What they can do</label><select id="ar" name="role"><option value="viewer">Viewer: look only</option><option value="admin">Admin: everything</option></select>
+  <button>Add account</button><p class="say" role="status"></p>
+</form>
+</details>
+<details class="card">
+<summary><div><h2>Keys for other programs</h2><p class="muted">For a dashboard or script of your own.</p></div><span id="keys-on"></span></summary>
+  <p class="muted">Give each program its own key. A key cannot sign in, or read settings, consoles or files.</p>
+  <div id="keys"></div>
+  <form id="key">
+    <label for="kp">What is it for?</label><input id="kp" name="name" maxlength="40" autocomplete="off" placeholder="Home dashboard" required>
+    <label for="kr">What it can do</label><select id="kr" name="role"><option value="look">Look: which servers run, and who is playing</option><option value="players">Players: also change who may join</option><option value="manage">Manage: also start, stop, back up and update</option></select>
+    <button>Make a key</button>
+  </form>
+  <p class="say" role="status"></p>
+  <p id="key-new" hidden>Copy it now. It is not shown again.<br><code id="key-text" tabindex="0" style="overflow-wrap:anywhere"></code></p>
+</details>
+<details class="card">
+<summary><div><h2>Single sign-on (OpenID Connect)</h2><p class="muted">Sign in with Authentik, Authelia, Keycloak, Pocket ID, Google and others.</p></div><span id="sso-on"></span></summary>
+<form id="sso">
+  <p class="muted">Your password account keeps working. In your sign-on service, use this callback address: <code id="callback"></code></p>
+  <label for="s1">Address of the service (issuer)</label><input id="s1" name="issuer" type="url" placeholder="https://auth.example.com/application/o/kellex/" required>
+  <label for="s2">Client ID</label><input id="s2" name="client_id" autocomplete="off" required>
+  <label for="s3">Client secret</label><input id="s3" name="client_secret" type="password" autocomplete="off">
+  <label for="s4">This manager's address</label><input id="s4" name="url" type="url" required>
+  <label for="s5">Admins: groups or emails, with commas between</label><input id="s5" name="admins" autocomplete="off">
+  <label for="s6">Viewers: groups or emails, or * for everyone in the service</label><input id="s6" name="viewers" autocomplete="off">
+  <button>Save</button><button type="button" class="plain" id="sso-off" hidden>Turn off single sign-on</button><p class="say" role="status"></p>
+</form>
+</details>
+{% endif %}
+{% endif %}
+</main>
+<script>
+const $ = s => document.querySelector(s);
+if (window.frameElement) new ResizeObserver(() => { if (document.body.offsetHeight) frameElement.style.height = document.body.offsetHeight + 'px'; }).observe(document.body);
+async function send(path, body) {
+  try {
+    const r = await fetch(path, body === undefined ? {} : {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    const answer = await r.json();
+    if (answer.signin) top.location = '/login';
+    return answer;
+  } catch (e) { return {success: false, reason: 'Could not reach the manager'}; }
+}
+// Sends a form as JSON and shows the answer under it.
+function form(id, path, done, more = () => ({})) {
+  const f = $('#' + id);
+  if (!f) return;
+  f.onsubmit = async e => {
+    e.preventDefault();
+    const say = f.parentElement.classList.contains('card') ? f.parentElement.querySelector('.say') : f.querySelector('.say');
+    const button = f.querySelector('button:not([type=button])');
+    button.disabled = true;
+    const r = await send(path, {...Object.fromEntries(new FormData(f)), ...more()});
+    button.disabled = false;
+    say.classList.toggle('good', !!r.success);
+    say.textContent = r.success ? 'Done' : r.reason;
+    done(r, f, say);
+  };
+}
+async function signOut() { await send('/auth/logout', {}); location = '/login'; }
+const el = (tag, text, props = {}) => Object.assign(document.createElement(tag), {textContent: text}, props);
+
+// Browsers want bytes; the manager speaks base64url. Older iPads have no built-in way to convert.
+const bytes = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+const text = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function passkey(how, o) {
+  o.challenge = bytes(o.challenge);
+  if (o.user) o.user.id = bytes(o.user.id);
+  for (const list of [o.excludeCredentials, o.allowCredentials]) for (const c of list || []) c.id = bytes(c.id);
+  const c = await navigator.credentials[how]({publicKey: o}), response = {};
+  for (const k of ['clientDataJSON', 'attestationObject', 'authenticatorData', 'signature', 'userHandle'])
+    if (c.response[k]) response[k] = text(c.response[k]);
+  return {id: c.id, rawId: text(c.rawId), type: c.type, response, clientExtensionResults: {}};
+}
+const passkeyProblem = e => e.name === 'InvalidStateError' ? 'This device already has a passkey here' : 'No passkey was used. Try again, or use your password';
+
+{% if page == 'login' %}
+{% if passkeys %}
+$('#passkey').hidden = !window.PublicKeyCredential;
+$('#passkey').onclick = async () => {
+  const say = $('.say');
+  let r = await send('/auth/passkey/ask', {});
+  if (r.success) {
+    try { r = await send('/auth/passkey/login', {credential: await passkey('get', r.options)}); }
+    catch (e) { r = {reason: passkeyProblem(e)}; }
+  }
+  if (r.success) location = '/'; else say.textContent = r.reason;
+};
+{% endif %}
+form('login', '/auth/login', r => {
+  if (r.success) location = '/';
+  if (r.code) { $('#code').hidden = false; $('#c').focus(); }
+});
+{% elif page == 'view' %}
+const time = m => m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${m % 60}m`;
+const box = (cls, ...kids) => { const d = el('div', '', {className: cls}); d.append(...kids); return d; };
+function server(s) {
+  const h = el('h2', s.name);
+  const state = el('span', '', {className: 'state'});
+  state.append(el('span', '', {className: 'dot'}), s.running ? 'Running' : 'Stopped');
+  h.append(state);
+  const who = el('ul', '', {className: 'who'});
+  who.append(...s.players.map(p => {
+    const li = el('li', '');
+    li.append(el('span', p.name), el('span', p.since ? `since ${p.since}` : '', {className: 'muted'}));
+    return li;
+  }));
+  const card = box('card' + (s.running ? ' on' : ''), h, el('p', s.kind, {className: 'muted'}));
+  if (s.running) card.append(el('p', s.players.length ? `${s.players.length}${s.room ? ` of ${s.room}` : ''} playing` : 'Nobody is playing', {style: 'margin:0'}), who);
+  card.append(el('p', s.last_backup ? `Last backup ${new Date(s.last_backup).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'})}` : 'No backups yet', {className: 'muted', style: 'margin:0'}));
+  return card;
+}
+async function look() {
+  const r = await send('/api/view');
+  $('#stale').textContent = r.servers ? '' : `${r.reason}. Trying again.`;
+  if (!r.servers) return;
+  if (!r.servers.length) { $('#dash').replaceChildren(el('p', 'There are no servers yet.')); return; }
+  const tile = (n, text) => box('card', el('b', n), el('span', text, {className: 'muted'}));
+  const total = r.week.reduce((n, p) => n + p.minutes, 0);
+  const week = box('week', ...r.week.flatMap(p => [el('span', p.name),
+    el('div', '', {className: 'bar', style: `width:${100 * p.minutes / r.week[0].minutes}%`}), el('span', time(p.minutes))]));
+  $('#dash').replaceChildren(
+    box('tiles', tile(`${r.servers.filter(s => s.running).length} of ${r.servers.length}`, 'servers running'),
+      tile(r.servers.reduce((n, s) => n + s.players.length, 0), 'playing now'), tile(time(total), 'played in 7 days')),
+    box('servers', ...r.servers.map(server)),
+    box('card', el('h2', 'Who played in the last 7 days'),
+      el('p', 'All servers together. Time counts once a player leaves.', {className: 'muted', style: 'margin:0'}), r.week.length ? week : el('p', 'Nobody yet.', {style: 'margin:12px 0 0'})));
+}
+look(); setInterval(look, 10000);
+{% elif page == 'account' and not me.sso %}
+form('password', '/auth/password', (r, f) => r.success && f.reset());
+let secret = '', on = false;
+function showCode() {
+  $('#code-on').textContent = on ? 'On' : 'Off';
+  $('#code-state').textContent = on ? 'Signing in also asks for a code from your app.' : 'With it, a stolen password is not enough to sign in.';
+  $('#code-button').textContent = on ? 'Turn off' : secret ? 'Turn on' : 'Set up';
+  $('#code-new').hidden = !secret;
+}
+form('code', '/auth/code', (r, f, say) => {
+  if (!r.success) return;
+  if (r.secret) {
+    secret = r.secret; say.textContent = '';
+    $('#code-secret').textContent = secret.replace(/(.{4})/g, '$1 ').trim(); $('#code-link').href = r.link;
+  } else { on = !on; secret = ''; f.reset(); }
+  showCode();
+}, () => on ? {off: true} : secret ? {secret} : {});
+async function mine() {
+  const r = await send('/auth/me');
+  if (!r.me) return;
+  on = !!r.me.code; showCode();
+  $('#passkeys-on').textContent = r.me.passkeys.length ? r.me.passkeys.length + ' added' : 'None yet';
+  const why = !window.isSecureContext || /^[\d.]+$|:/.test(location.hostname)
+    ? "To use passkeys, open the manager at an https:// name instead of a number address. The guide docs/HTTPS.md shows how to set one up."
+    : !window.PublicKeyCredential ? 'This browser has no passkeys'
+    : !r.passkeys ? "Passkeys need one more part. On the manager's computer, run: python -m pip install webauthn" : '';
+  $('#passkey-why').textContent = why; $('#passkey-why').hidden = !why;
+  $('#passkey-fields').hidden = why && !(r.me.passkeys || []).length;     // the password also removes old ones
+  $('#passkey-list').replaceChildren(...(r.me.passkeys || []).map(k => {
+    const row = el('div', '', {className: 'row'});
+    const remove = el('button', 'Remove', {type: 'button', className: 'plain', onclick: async () => {
+      const x = await send('/auth/passkey/remove', {id: k.id, password: $('#p4').value});
+      $('#passkeys .say').classList.toggle('good', !!x.success);
+      $('#passkeys .say').textContent = x.success ? 'Removed. Other places are signed out' : x.reason;
+      mine();
+    }});
+    remove.setAttribute('aria-label', 'Remove ' + k.name);
+    row.append(el('b', k.name), el('span', `${new URL(k.origin).host}, added ${k.added}`, {className: 'muted'}), remove);
+    return row;
+  }));
+}
+form('passkeys', '/auth/passkey/new', async (r, f, say) => {
+  if (!r.success) return;
+  say.textContent = '';
+  try { r = await send('/auth/passkey/add', {credential: await passkey('create', r.options), name: f.elements.name.value}); }
+  catch (e) { r = {reason: passkeyProblem(e)}; }
+  say.classList.toggle('good', !!r.success);
+  say.textContent = r.success ? 'Passkey added' : r.reason;
+  if (r.success) { f.reset(); mine(); }
+});
+mine();
+{% elif page == 'accounts' %}
+form('first', '/auth/users', r => {
+  if (!r.success) return;
+  if (self !== top) parent.document.getElementById('sign-out').style.display = '';
+  location.reload();
+});
+{% if enabled %}
+async function load() {
+  const r = await send('/auth/users'), me = (await send('/auth/me')).me;
+  const tell = x => { $('#users-say').textContent = x.success ? '' : x.reason; load(); };
+  $('#users').replaceChildren(...r.users.map(u => {
+    const row = el('div', '', {className: 'row'});
+    const role = el('select', '', {onchange: async e => tell(await send('/auth/users', {username: u.name, role: e.target.value}))});
+    role.setAttribute('aria-label', 'What ' + u.name + ' can do');
+    for (const x of ['admin', 'viewer']) role.append(el('option', x[0].toUpperCase() + x.slice(1), {value: x, selected: x === u.role}));
+    row.append(el('b', u.name + (me && me.name === u.name && !me.sso ? ' (you)' : '')), el('span', u.code ? 'Uses a code' : 'Password only', {className: 'muted'}), role,
+      el('button', 'New password', {className: 'plain', onclick: async () => {
+        const p = prompt(`New password for ${u.name}, 10 characters or more. This also removes their authenticator code and passkeys.`);
+        if (p) tell(await send('/auth/users', {username: u.name, role: u.role, password: p}));
+      }}),
+      el('button', 'Remove', {className: 'plain', onclick: async () => confirm(`Remove ${u.name}?`) && tell(await send('/auth/users/remove', {username: u.name}))}));
+    return row;
+  }));
+  const can = {look: 'Look', players: 'Players', manage: 'Manage'};
+  $('#keys').replaceChildren(...r.keys.map(k => {
+    const row = el('div', '', {className: 'row'});
+    const remove = el('button', 'Remove', {type: 'button', className: 'plain', onclick: async () => {
+      if (confirm(`Remove the key for ${k.name}? That program stops working here.`)) tell(await send('/auth/keys/remove', {id: k.id}));
+    }});
+    remove.setAttribute('aria-label', 'Remove the key for ' + k.name);
+    row.append(el('b', k.name), el('span', `${can[k.role]}, added ${k.added}`, {className: 'muted'}), remove);
+    return row;
+  }));
+  $('#keys-on').textContent = r.keys.length ? r.keys.length + ' added' : 'None yet';
+  $('#sso-on').textContent = r.sso.issuer ? 'On' : 'Off';
+  for (const [k, v] of Object.entries(r.sso)) $('#sso').elements[k].value = v;
+  if (!$('#s4').value) $('#s4').value = location.origin;
+  $('#s3').placeholder = r.sso_secret_saved ? 'Saved. Leave empty to keep it' : '';
+  $('#sso-off').hidden = !r.sso.issuer;
+  $('#callback').textContent = $('#s4').value.replace(/\/$/, '') + '/auth/sso/callback';
+}
+$('#s4').oninput = () => $('#callback').textContent = $('#s4').value.replace(/\/$/, '') + '/auth/sso/callback';
+form('add', '/auth/users', (r, f) => { if (r.success) { f.reset(); load(); } }, () => ({new: true}));
+form('key', '/auth/keys', (r, f, say) => {
+  if (!r.success) return;
+  say.textContent = ''; f.reset(); load();
+  $('#key-text').textContent = r.key; $('#key-new').hidden = false;
+});
+form('sso', '/auth/sso/settings', r => { if (r.success) { $('#s3').value = ''; load(); } });
+$('#sso-off').onclick = async () => { if (confirm('Turn off single sign-on? People who use it can no longer sign in.')) { await send('/auth/sso/settings', {off: true}); location.reload(); } };
+load();
+{% endif %}
+{% endif %}
+</script>
+</body>
+</html>

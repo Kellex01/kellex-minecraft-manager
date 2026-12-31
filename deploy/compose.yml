@@ -1,0 +1,22 @@
+# From this folder:   docker compose up -d --build
+# Then open http://<this computer>:8765. The setup code is in:   docker compose logs
+# To update: get the new files and run the first line again. Worlds live in the data volume.
+name: kellex
+services:
+  manager:
+    image: kellex-server-manager
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+      args:
+        JAVA: ${JAVA:-0}        # JAVA=1 docker compose up -d --build   adds Java servers
+    # Bedrock tells players which address to join. Inside Docker's own network it
+    # would name one they cannot reach. This needs Docker on Linux, not Docker Desktop.
+    network_mode: host
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 2m       # time to save the worlds
+    volumes:
+      - data:/data
+volumes:
+  data:

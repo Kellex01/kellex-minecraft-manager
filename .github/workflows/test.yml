@@ -1,0 +1,98 @@
+# Test suite on GitHub-hosted runners. Reads the repo only.
+# windows-latest because the manager runs on Windows PCs.
+name: test
+
+on:
+  push:
+    # Default branch only: a PR branch is tested once, by pull_request.
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # CLAUDE.md's ship checks: core.py's frozen hash, LF line endings, every
+  # module compiles, and _app.html's script block parses.
+  invariants:
+    name: tools/check_invariants.py
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python tools/check_invariants.py
+
+  unittest:
+    name: tests/run_all.py (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      # tests/test_first_launch.py sets up a brand new computer with the real
+      # updater, which needs the Java that Prism would download for Minecraft
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - run: python -m pip install -r requirements.txt
+      - run: python tests/run_all.py
+
+  ui:
+    name: browser journeys (Playwright)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt -r e2e/requirements.txt
+      - run: python -m playwright install chromium
+      # e2e/serve.py seals the manager into a temp home folder and refuses to
+      # start if any data path resolves outside it
+      - run: python -m pytest e2e -v --tracing retain-on-failure --output e2e/test-results
+      - name: Keep traces and the server log when something fails
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-traces
+          path: |
+            e2e/test-results
+            e2e/server.log
+          retention-days: 14
+
+  sso:
+    name: single sign-on with a real Keycloak
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: >
+          docker run -d --name keycloak -p 127.0.0.1:8080:8080
+          -v "$PWD/e2e/keycloak:/opt/keycloak/data/import:ro"
+          quay.io/keycloak/keycloak:26.0 start-dev --import-realm
+      - run: python -m pip install -r requirements.txt -r e2e/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: curl -sf --retry 60 --retry-delay 2 --retry-all-errors -o /dev/null http://127.0.0.1:8080/realms/home/.well-known/openid-configuration
+      - run: python -m pytest e2e/test_sso.py -v
+        env:
+          KSM_OIDC: http://127.0.0.1:8080/realms/home
+      - if: failure()
+        run: docker logs keycloak | tail -50

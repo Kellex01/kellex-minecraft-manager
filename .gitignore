@@ -1,0 +1,41 @@
+__pycache__/
+*.pyc
+*.pyo
+
+# Local scratch
+*.log
+.DS_Store
+Thumbs.db
+
+# Built release zips
+/dist/
+KellexServerManager_v*.zip
+
+# --- added 2026-11-13: keep out of GitHub ---
+# Secrets, never in git
+.env
+*.env
+config.env
+*.pem
+*.key
+*.pfx
+# Personal Claude settings
+.claude/settings.local.json
+# Backup copies (git history replaces these)
+*.bak
+*.bak-*
+*.bak[0-9]*
+*.kellex-bak*
+*.kellex-bak[0-9]*
+# Python / OS clutter
+__pycache__/
+*.pyc
+*.log
+Thumbs.db
+.DS_Store
+
+# Test tooling
+node_modules/
+
+# Your own notes for Claude
+CLAUDE.local.md

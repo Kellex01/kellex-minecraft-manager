@@ -1,0 +1,105 @@
+{
+  "realm": "home",
+  "enabled": true,
+  "sslRequired": "none",
+  "groups": [
+    {
+      "name": "Parents"
+    }
+  ],
+  "users": [
+    {
+      "username": "parent",
+      "enabled": true,
+      "firstName": "parent",
+      "lastName": "Test",
+      "email": "parent@example.com",
+      "emailVerified": false,
+      "groups": [
+        "/Parents"
+      ],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "kid",
+      "enabled": true,
+      "firstName": "kid",
+      "lastName": "Test",
+      "email": "kid@example.com",
+      "emailVerified": true,
+      "groups": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "unverified",
+      "enabled": true,
+      "firstName": "unverified",
+      "lastName": "Test",
+      "email": "unverified@example.com",
+      "emailVerified": false,
+      "groups": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test-only-password",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "username": "stranger",
+      "enabled": true,
+      "firstName": "stranger",
+      "lastName": "Test",
+      "email": "stranger@example.com",
+      "emailVerified": true,
+      "groups": [],
+      "credentials": [
+        {
+          "type": "password",
+          "value": "test-only-password",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "kellex",
+      "secret": "test-only-secret",
+      "redirectUris": [
+        "*"
+      ],
+      "standardFlowEnabled": true,
+      "publicClient": false,
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "protocolMappers": [
+        {
+          "name": "groups",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-group-membership-mapper",
+          "config": {
+            "claim.name": "groups",
+            "full.path": "false",
+            "id.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
+}
