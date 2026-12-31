@@ -3,7 +3,7 @@ flask>=3.1.3
 
 # Optional: the CPU and memory graphs, and the "RAM exceeds system memory"
 # health check. The rest works without it.
-psutil>=5.9.0
+psutil>=7.2.2
 
 # Optional: passkeys. The manager runs without it, and then hides them.
 webauthn>=3.1,<4
